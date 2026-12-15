@@ -1,0 +1,10 @@
+.env
+.env.*
+*.sqlite3*
+*.db
+*.db-*
+__pycache__/
+source_backup_*/
+site/
+.public-cache/
+*.log

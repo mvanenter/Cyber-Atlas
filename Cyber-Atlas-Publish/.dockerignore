@@ -1,0 +1,7 @@
+.git
+.env
+cache.json
+cache.tmp
+__pycache__
+*.zip
+*.sqlite3*
