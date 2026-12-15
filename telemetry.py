@@ -2,7 +2,7 @@
 import datetime as dt, math, os, re, urllib.request, xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
-import engine
+import engine, atlas5
 SOURCES={
  'layer3':('Cloudflare Radar · network layer','https://developers.cloudflare.com/api/radar/attacks/layer3/top/methods/attacks/'),
  'layer7':('Cloudflare Radar · application layer','https://developers.cloudflare.com/api/radar/attacks/layer7/top/methods/attacks/'),
@@ -55,7 +55,9 @@ def run_source(dbpath,key,fn):
   data=fn(); result=dict(data,status='connected',fetched=engine.now(),checked=engine.now())
  except Exception as exc:
   result=dict(old,status='stale' if old.get('fetched') else 'unavailable',checked=engine.now(),error=type(exc).__name__)
- with closing(engine.open_db(dbpath)) as db,db:engine.putmeta(db,'telemetry:'+key,result)
+ with closing(engine.open_db(dbpath)) as db,db:
+  engine.putmeta(db,'telemetry:'+key,result)
+  atlas5.record_sample(db,key,result)
  return result
 
 def refresh(dbpath,get):

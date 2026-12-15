@@ -1,4 +1,4 @@
-# Cyber Atlas | Global Cyber Threat Observatory
+# Cyber Atlas 5.0 | Global Cyber Threat Observatory
 
 A defensive, geospatial intelligence portfolio project. Interactive country-level aggregate threat traffic, incident investigation, geographic analytics, regional NZ/Australia monitoring and evidence-based recovery intelligence. No attack execution, scanning or leaked material. No claim of complete global coverage.
 
@@ -23,3 +23,7 @@ Keep the existing working local installation and database. This clean distributi
 ## Testing
 
 `python -m unittest discover -v` runs backend unit tests. `python publish.py --no-fetch` builds a snapshot from the dedicated cache without network calls. `python publish.py` requires network access. Never publish a local API key, database, or token in source code. Public data are intentionally limited to licensed sources. The deployment workflow and live providers must be verified after enabling Actions.
+
+## Version 5 — Intelligence Lab
+
+Country and sector profiles, disclosure-surge signals, data completeness, source-based recovery evidence, a rotatable 3D threat globe and retained hourly telemetry with daily and monthly means. [Read the V5 guide](ATLAS5.md) for installation, local archive imports, AI and interpretation limits.

@@ -8,3 +8,7 @@ source_backup_*/
 site/
 .public-cache/
 *.log
+
+recovery.local.json
+.atlas5-backup/
+Update_Cyber_Atlas_5.py
